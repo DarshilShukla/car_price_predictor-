@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Predictor</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { background-color: #f4f6f9; }
+        .card { border: none; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .card-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px 12px 0 0 !important; }
+        .btn-predict { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; padding: 12px; font-size: 1.1rem; }
+        .btn-predict:hover { opacity: 0.9; }
+        .prediction-box { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border-radius: 12px; color: white; }
+        .prediction-box.error { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card">
+                    <div class="card-header text-center text-white py-4">
+                        <h2 class="mb-0">🚗 Car Price Predictor</h2>
+                        <p class="mb-0 mt-1">Get an estimated resale price for your car</p>
+                    </div>
+                    <div class="card-body p-4">
+                        {% if prediction %}
+                        <div class="prediction-box {{ 'error' if 'Error' in prediction else '' }} text-center p-4 mb-4">
+                            <h5 class="mb-1">Estimated Price</h5>
+                            <h2 class="mb-0">{{ prediction }}</h2>
+                        </div>
+                        {% endif %}
+
+                        <form action="/predict" method="POST">
+                            <div class="form-group">
+                                <label for="company">Company</label>
+                                <select class="form-control" id="company" name="company" required>
+                                    <option value="">Select Company</option>
+                                    {% for c in companies %}
+                                    <option value="{{ c }}">{{ c }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="car_name">Car Model</label>
+                                <select class="form-control" id="car_name" name="car_name" required>
+                                    <option value="">Select Car Model</option>
+                                    {% for n in car_names %}
+                                    <option value="{{ n }}">{{ n }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="year">Year of Purchase</label>
+                                <select class="form-control" id="year" name="year" required>
+                                    <option value="">Select Year</option>
+                                    {% for y in years %}
+                                    <option value="{{ y }}">{{ y }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fuel_type">Fuel Type</label>
+                                <select class="form-control" id="fuel_type" name="fuel_type" required>
+                                    <option value="">Select Fuel Type</option>
+                                    {% for f in fuel_types %}
+                                    <option value="{{ f }}">{{ f }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="kms_driven">Kilometers Driven</label>
+                                <input type="number" class="form-control" id="kms_driven" name="kms_driven"
+                                       placeholder="e.g. 45000" min="0" max="1000000" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-predict btn-block text-white mt-4">
+                                Predict Price
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <p class="text-center text-muted mt-3">
+                    <small>Powered by Linear Regression | Trained on Quikr Car Dataset</small>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
